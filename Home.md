@@ -1,0 +1,53 @@
+Welcome to the exploration of Refactoring Legacy Code through Pure Functions!
+
+# Background
+
+Legacy code is everywhere. When dealing with legacy code, we have the following options:
+
+* Stop modifying the existing code and add new features in new code
+* Keep modifying the existing code, while taking extra precautions or praying that it works
+* Learn the techniques from "Working Effectively with Legacy Code" by Michael Feathers and apply them
+
+Each of these techniques balances risk with time spent refactoring. We can spend 0 time refactoring and work with high risk, or we can spend a lot of time refactoring and reducing the risk.
+
+Unfortunately the method that offers the biggest reductions in risk (M. Feathers' work) is also the one that takes the longest to master and to apply. Not many projects choose therefore to apply it.
+
+Alex Bolboaca was unhappy with this state of things and started looking for techniques that can be taught and applied faster. After working with many legacy codebases while deepening his knowledge of functional programming, he realized that there is a way to refactor legacy code that takes advantage of the simplest type of function: pure functions. 
+
+# The Method
+
+The fundamental method is the following:
+
+* Refactor code to pure functions using specific pattern-based mechanical refactoring steps
+* Write data-driven or property-based tests on the pure functions
+* Refactor the pure functions towards an end design
+
+## Clarify pure functions
+
+In this context, the definition of pure function is the following:
+
+_A pure function is a function that returns the same output value whenever it receives the same input values, and it doesn't change anything in the context_
+
+This implies that every pure function returns a value, and it receives 0 - n arguments.
+
+As a difference from the strong immutability of functional programming, we accept as pure functions functions that make changes to local variables, as this makes no difference for our goals.
+
+# Estimated advantages of the method
+
+The biggest challenge when writing tests or refactoring legacy code is dealing with dependencies. In fact, most techniques from M. Feathers deal with breaking dependencies by introducing seams.
+
+Pure functions are a natural way of removing dependencies with the support of the compiler and IDEs. By applying a few specific steps, the pure function becomes free of context, by receiving all its dependencies as arguments. This allows us to write fairly quickly tests that cover the specific behaviour of the pure function.
+
+Compared to M. Feathers' method, we expect that a limited number of refactoring techniques need to be taught in order to refactor code to pure functions. Moreover the techniques are based on code patterns; for example a state change can be replaced with a pure function that receives the initial value and returns the new value. We expect this factor to contribute to the ease of learning and application to production systems.
+
+We also expect to develop techniques that are specific for programming languages and perhaps IDEs. While the skeleton techniques remain the same, the specific refactoring steps may be different in C++ compared to Javascript.
+
+# Disadvantages of the method
+
+When applying this method, you will end up with a design that does not follow the principle "tell, don't ask", due to passing through pure functions which implement the "ask" way of design. Therefore, additional refactoring may be needed to satisfy this principle.
+
+# Open Questions
+
+The following questions are still open and need to be addressed before making claims about the method's usefulness:
+
+TBD
