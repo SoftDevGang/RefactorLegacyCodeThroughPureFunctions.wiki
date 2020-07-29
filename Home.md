@@ -46,8 +46,18 @@ We also expect to develop techniques that are specific for programming languages
 
 When applying this method, you will end up with a design that does not follow the principle "tell, don't ask", due to passing through pure functions which implement the "ask" way of design. Therefore, additional refactoring may be needed to satisfy this principle.
 
+It is uncertain at this moment whether the first step can be safely performed. More validation of the method is necessary.
+
 # Open Questions
 
 The following questions are still open and need to be addressed before making claims about the method's usefulness:
 
-TBD
+* Is the technique applicable? What is its domain of applicability?
+* Is the technique teachable?
+* Is the technique more effective than the alternatives? Under which circumstances?
+
+Derived questions are:
+
+* Is there a list of techniques that cover all possible code patterns so that step 1 can be safely achieved?
+* If not all code patterns are covered by the list of techniques, what are the limits? What are the code patterns that cannot be refactored?
+* Can we teach a random sample of programmers the list of techniques in such a way that they can apply it quickly and effectively?
