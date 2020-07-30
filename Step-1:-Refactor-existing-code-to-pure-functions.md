@@ -24,6 +24,12 @@ NB: needs more structure; in reality many of these steps get intertwined; perhap
 
 ## Extract I/O
 
+Whenever we encounter an I/O operation, we extract the smallest scope possible into a static function. We cannot avoid mutation due to the I/O operations being mutable by their nature, but we can still ensure that the function is free of context as much as possible.
+
+Another consequence of the nature of I/O operations is that the functions might not return a value.
+
+The canonical example is printing to the console:
+
 TBD
 
 ## Refactor value assignment
