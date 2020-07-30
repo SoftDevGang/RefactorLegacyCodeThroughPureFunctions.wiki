@@ -14,6 +14,17 @@ Unfortunately the method that offers the biggest reductions in risk (M. Feathers
 
 Alex Bolboaca was unhappy with this state of things and started looking for techniques that can be taught and applied faster. After working with many legacy codebases while deepening his knowledge of functional programming, he realized that there is a way to refactor legacy code that takes advantage of the simplest type of function: pure functions. 
 
+# Inspiration
+
+No idea in software engineering is born in a void. This idea is inspired by prior work and experiences:
+
+* "Working effectively with legacy code" book by Michael Feathers
+* The legacy coderetreat session on pure functions that Alex first experimented in an event facilitated by Erik Talboom in Belgium
+* Data transformation models, including the Microsoft Biztalk architectural model
+* Applying immutability in Groovy on Grails on the Eventrix project
+* Writing the book on functional programming in C++ allowed a deeper understanding of functional programming in practice, even in a complex language
+* The experience with C++ free functions, constness enforcement, and strong immutability, applied in various C++ projects in a 20 years time span.
+
 # The Method
 
 The fundamental method is the following:
