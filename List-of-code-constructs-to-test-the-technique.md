@@ -2,5 +2,6 @@ In order to validate the technique, we need to test it on various code patterns.
 
 * Many conditionals
 * Deep inheritance chains with convoluted dependencies
+* Use of exceptions. Use of exceptions for logic.
 
 TBD
