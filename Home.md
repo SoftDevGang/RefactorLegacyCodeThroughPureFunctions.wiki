@@ -29,9 +29,16 @@ No idea in software engineering is born in a void. This idea is inspired by prio
 
 The fundamental method is the following:
 
-* Refactor code to pure functions using specific pattern-based mechanical refactoring steps
+* Find the smallest scope you need to change
+* Refactor that scope to pure functions using specific pattern-based mechanical refactoring steps
 * Write data-driven or property-based tests on the pure functions
 * Refactor the pure functions towards an end design
+
+# Domain of Applicability
+
+This method is meant to be applied only to code that you are afraid to change, because it either doesn't have tests or it doesn't have tests you can trust. It is meant to be applied once per piece of code, assuming that after you apply it you will have tests you can trust and therefore you can use normal refactoring practices.
+
+It is also meant to be applied incrementally and fractally. Indeed, one of the strengths of this method is that you can apply it on a block of code, on a method, or on a class. Applying it naively to huge code blocks (eg. classes of 5000 lines) would only lead to confusion. Instead, if you are dealing with a huge code block, identify a small block of code to start from, extract the pure functions only for that block of code, write the tests for the new pure functions, and move the pure functions to the place where it makes sense for your design.
 
 ## Clarify pure functions
 
