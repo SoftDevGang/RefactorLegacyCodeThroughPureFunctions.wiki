@@ -80,7 +80,26 @@ auto printNumberString = compose(buildPrintNumberMessage, printString);
 
 ## Refactor value assignment
 
-TBD
+A common construct in impure functions is the assignment of values. As we said, we accept that state change can happen locally within a function. However, we need to refactor the state change that happens on values outside the function's scope: class data members (either static or non-static), other class data members, or global variables.
+
+The general pattern in this situation is to replace any construct of the form:
+
+~~~
+value = newValue
+~~~
+
+with
+
+~~~
+value = pure_function(value)
+~~~
+
+The refactoring steps are the following (NB: needs review):
+
+* Extract the smallest scope around the assignment into another function
+* Extract the new value computation into a function
+* Make the new function pure
+* Inline in reverse order
 
 ## Refactor if/else blocks
 
