@@ -28,9 +28,55 @@ Whenever we encounter an I/O operation, we extract the smallest scope possible i
 
 Another consequence of the nature of I/O operations is that the functions might not return a value.
 
-The canonical example is printing to the console:
+The canonical example is printing to the console (C++-like pseudocode):
 
-TBD
+~~~
+print("The number is: ", number);
+~~~
+
+which should be extracted into an I/O function:
+
+~~~
+static void printNumber(const int number){
+    print("The number is: ", number);
+}
+~~~
+
+or it could become two functions, one pure and one I/O:
+
+~~~
+
+static string buildPrintNumberMessage(const int number){
+    return "The number is: " + number
+}
+
+static void printString(const string message){
+    print(message);
+}
+
+~~~
+
+Both functions are context free and can be moved around as needed. An additional step could be to transform the functions into lambdas, allowing us to take advantage of functional composition:
+
+~~~
+template <class F, class G>
+auto compose(F f, G g){
+  return [=](auto value){return f(g(value));};
+}
+
+auto buildPrintNumberMessage = [](const int number) -> string {
+    return "The number is: " + number
+}
+
+auto printString = [](const string message) -> void {
+    print(message);
+}
+
+auto printNumberString = compose(buildPrintNumberMessage, printString);
+
+// printNumberString(20) results in printing "The number is 20"
+~~~
+
 
 ## Refactor value assignment
 
