@@ -30,7 +30,7 @@ No idea in software engineering is born in a void. This idea is inspired by prio
 The fundamental method is the following:
 
 * Find the smallest scope you need to change
-* Refactor that scope to pure functions using specific pattern-based mechanical refactoring steps
+* Refactor that scope to pure functions + I/O functions using specific pattern-based mechanical refactoring steps
 * Write data-driven or property-based tests on the pure functions
 * Refactor the pure functions towards an end design
 
@@ -51,6 +51,14 @@ _A pure function is a function that returns the same output value whenever it re
 This implies that every pure function returns a value, and it receives 0 - n arguments.
 
 As a difference from the strong immutability of functional programming, we accept as pure functions functions that make changes to local variables, as this makes no difference for our goals.
+
+## Clarify I/O functions
+
+A function that produces output is very similar with a pure function, except that it writes to the outside world: file system, network, web service, operating system, database, http response etc. These functions usually return nothing. 
+
+A function that takes input is very similar with a pure function, except that it reads from the outside world: file system, console, web service, network, operating system, database, http request etc. These functions may take 0 parameters.
+
+During refactoring we try to make them as context-free as possible, allowing us to move them to other places in the code.
 
 # Estimated advantages of the method
 
