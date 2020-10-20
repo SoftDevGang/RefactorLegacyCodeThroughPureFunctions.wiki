@@ -72,7 +72,7 @@ We also expect to develop techniques that are specific for programming languages
 
 # Disadvantages of the method
 
-When applying this method, you will end up with a design that does not follow the principle "tell, don't ask", due to passing through pure functions which implement the "ask" way of design. Therefore, additional refactoring may be needed to satisfy this principle.
+When applying this method, you will end up with a design that does not follow the principle "tell, don't ask", due to passing through pure functions which implement the "ask" way of design. Therefore, additional refactoring may be needed to satisfy this principle. Thank you Johan Martinsson for pointing this out.
 
 It is uncertain at this moment whether the first step can be safely performed. More validation of the method is necessary.
 
